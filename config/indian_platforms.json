@@ -1,0 +1,151 @@
+{
+  "platforms": {
+    "myntra": {
+      "name": "Myntra",
+      "category": "e-commerce",
+      "url": "https://www.myntra.com",
+      "selectors": {
+        "coupon_container": ".couponCard",
+        "coupon_code": ".couponCode",
+        "discount": ".discount",
+        "expiry_date": ".expiryDate",
+        "description": ".couponDescription",
+        "min_order": ".minimumOrder"
+      },
+      "scroll_pause_time": 2,
+      "max_scrolls": 5,
+      "update_frequency_hours": 4
+    },
+    "ajio": {
+      "name": "AJIO",
+      "category": "e-commerce",
+      "url": "https://www.ajio.com",
+      "selectors": {
+        "coupon_container": ".offer-card",
+        "coupon_code": ".offer-code",
+        "discount": ".discount-value",
+        "expiry_date": ".expiry",
+        "description": ".offer-text",
+        "category": ".category-tag"
+      },
+      "scroll_pause_time": 2.5,
+      "max_scrolls": 8,
+      "update_frequency_hours": 2
+    },
+    "flipkart": {
+      "name": "Flipkart",
+      "category": "e-commerce",
+      "url": "https://www.flipkart.com",
+      "selectors": {
+        "coupon_container": ".coupon-box",
+        "coupon_code": ".coupon-code",
+        "discount": ".discount-tag",
+        "expiry_date": ".valid-till",
+        "description": ".coupon-description",
+        "bank_offers": ".bank-offer"
+      },
+      "scroll_pause_time": 2,
+      "max_scrolls": 10,
+      "update_frequency_hours": 1,
+      "special_handling": "bank_offers"
+    },
+    "amazon": {
+      "name": "Amazon India",
+      "category": "e-commerce",
+      "url": "https://www.amazon.in",
+      "selectors": {
+        "coupon_container": ".a-coupon-container",
+        "coupon_code": ".a-coupon-code",
+        "discount": ".a-price-reduction",
+        "expiry_date": ".a-expiry-date",
+        "description": ".a-coupon-description",
+        "lightning_deal": ".lightning-deal-badge"
+      },
+      "scroll_pause_time": 3,
+      "max_scrolls": 12,
+      "update_frequency_hours": 2,
+      "special_handling": "lightning_deals"
+    },
+    "blinkit": {
+      "name": "Blinkit",
+      "category": "e-commerce",
+      "url": "https://www.blinkit.com",
+      "selectors": {
+        "coupon_container": ".promo-card",
+        "coupon_code": ".promo-code",
+        "discount": ".discount-percent",
+        "expiry_date": ".expiry-time",
+        "description": ".promo-description",
+        "urgency": ".time-limited-badge"
+      },
+      "scroll_pause_time": 1.5,
+      "max_scrolls": 6,
+      "update_frequency_hours": 1,
+      "special_handling": "time_limited_offers"
+    },
+    "redbus": {
+      "name": "Redbus",
+      "category": "travel",
+      "url": "https://www.redbus.in",
+      "selectors": {
+        "coupon_container": ".promo-card",
+        "coupon_code": ".code",
+        "discount": ".discount",
+        "expiry_date": ".validity",
+        "description": ".offer-details",
+        "applicable_routes": ".routes"
+      },
+      "scroll_pause_time": 2,
+      "max_scrolls": 4,
+      "update_frequency_hours": 6,
+      "special_handling": "route_specific_offers"
+    },
+    "goibibo": {
+      "name": "GoIBibo",
+      "category": "travel",
+      "url": "https://www.goibibo.com",
+      "selectors": {
+        "coupon_container": ".deal-card",
+        "coupon_code": ".promo-code",
+        "discount": ".savings",
+        "expiry_date": ".validity",
+        "description": ".deal-description",
+        "travel_type": ".category-badge"
+      },
+      "scroll_pause_time": 2.5,
+      "max_scrolls": 8,
+      "update_frequency_hours": 4,
+      "special_handling": "package_deals"
+    }
+  },
+  "validation": {
+    "coupon_code_patterns": [
+      "^[A-Z0-9]{3,}$",
+      "^[A-Z0-9]{2,}-[A-Z0-9]{2,}$",
+      "^[A-Za-z0-9]{4,12}$"
+    ],
+    "min_discount_for_alert": 10,
+    "max_retry_attempts": 3,
+    "timeout_seconds": 30
+  },
+  "database": {
+    "type": "postgresql",
+    "backup_frequency_hours": 24,
+    "retention_days": 90
+  },
+  "notification": {
+    "email_enabled": true,
+    "sms_enabled": true,
+    "webhook_enabled": false
+  },
+  "scraping": {
+    "user_agents": [
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
+      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"
+    ],
+    "headless_mode": true,
+    "javascript_rendering": true,
+    "proxy_rotation": true
+  }
+}
